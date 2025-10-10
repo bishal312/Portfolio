@@ -6,7 +6,7 @@ export default function Nav() {
     path === location.pathname ? "after:scale-x-100" : "hover:after:scale-x-100";
 
   return (
-    <nav class="fixed py-2 w-full flex justify-center">
+    <nav class="bg-black fixed z-99 py-2 w-full flex justify-center">
       <div class="items-center align-middle">
         <ul class="container flex items-center p-3 text-gray-200">
           <li
