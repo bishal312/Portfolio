@@ -32,7 +32,7 @@ export default function About() {
             <ContactForm />
           </div>
         </div>
-        <img src="/emoji.svg" alt="emoji" class="w-20 h-20 items-center mx-auto mt-10 pointer-events-none" />
+        <img src="/emoji.svg" alt="emoji" class="w-12 md:w-20 h-12 sm:h-20 items-center mx-auto mt-10 pointer-events-none" />
       </main>
 
     </>
