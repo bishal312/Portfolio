@@ -1,23 +1,27 @@
-import { A } from "@solidjs/router";
-
+import { animate, hover } from "motion";
+import { Motion } from "solid-motionone";
+import LinkIcons from "~/components/About/ContractLinks";
 export default function About() {
+  hover("a", (element) => {
+    const animation = animate(element,
+      { scale: 1 },
+      {}
+    )
+  })
   return (
     <main class="text-center mx-auto text-gray-700 p-4">
-      <h1 class="max-6-xs text-6xl text-sky-700 font-thin uppercase my-16">About Page</h1>
-      <p class="mt-8">
-        Visit{" "}
-        <a href="https://solidjs.com" target="_blank" class="text-sky-600 hover:underline">
-          solidjs.com
-        </a>{" "}
-        to learn how to build Solid apps.
-      </p>
-      <p class="my-4">
-        <A href="/" class="text-sky-600 hover:underline">
-          Home
-        </A>
-        {" - "}
-        <span>About Page</span>
-      </p>
+      <h1 class="max-6-xs text-6xl text-emerald-600 font-thin uppercase mt-15">Let's Build Connection</h1>
+      <div class="w-full bg-gray-700 gap-5 rounded-2xl flex flex-2 justify-center items-center">
+        <div class="bg-white w-1/3 flex flex-col my-5 p-5 rounded-sm items-center justify-center">
+          <h1 class="pb-4">Contract links</h1>
+          <LinkIcons />
+        </div>
+        <div class="w-[10px] flex items-center justify-center bg-amber-700 h-[100px] rounded-2xl "></div>
+        <div class="bg-white w-1/3 flex flex-col my-5 p-5 rounded-sm items-center justify-center">
+          <h1 class="pb-4">Contract links</h1>
+          <LinkIcons />
+        </div>
+      </div>
     </main>
   );
 }

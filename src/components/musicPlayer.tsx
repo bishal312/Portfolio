@@ -1,5 +1,4 @@
 // src/components/MusicPlayer.tsx
-import { div } from "motion/react-client";
 import { createSignal, onCleanup, onMount } from "solid-js";
 
 const STORAGE_KEY = "site-music-playing";
