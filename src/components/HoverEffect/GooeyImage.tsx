@@ -8,15 +8,15 @@ interface GooeyImageProps {
 }
 
 export default function GooeyImage(props: GooeyImageProps) {
-  let mountRef!: HTMLElement;
+  let mountRef!: HTMLDivElement;
 
   onMount(() => {
     const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
-    camera.position.z = 1;
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(mountRef.clientWidth, mountRef.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
     mountRef.appendChild(renderer.domElement);
 
     const loader = new THREE.TextureLoader();
@@ -28,29 +28,43 @@ export default function GooeyImage(props: GooeyImageProps) {
       uTexture2: { value: texture2 },
       uProgress: { value: 0 },
       uTime: { value: 0 },
+      uResolution: {
+        value: new THREE.Vector2(mountRef.clientWidth, mountRef.clientHeight),
+      },
     };
 
     const geometry = new THREE.PlaneGeometry(2, 2);
+
     const material = new THREE.ShaderMaterial({
       uniforms,
       vertexShader: `
         varying vec2 vUv;
         void main() {
-          vUv = uV;
-          gl_Positions = vec4(position, 1.0);
-        } 
+          vUv = uv;
+          gl_Position = vec4(position, 1.0);
+        }
       `,
       fragmentShader: `
+        precision mediump float;
+
         uniform sampler2D uTexture1;
         uniform sampler2D uTexture2;
         uniform float uProgress;
+        uniform float uTime;
         varying vec2 vUv;
 
         void main() {
-          vec2 uv = vUv;
-          vec4 tex1 = texture2D(uTexture1, uv + uProgress * 0.05 * sin(uv.yx * 10.0));
-          vec4 tex2 = texture2D(uTexture2, uv - (1.0 - uProgress) * 0.05 * sin(uv.yx * 10.0));
-          gl_FragColor = mix(tex1, tex2, uProgress);
+          // smooth distortion that peaks mid-transition
+          float distortion = sin(uProgress * 3.14159265);
+          vec2 distortedUV = vUv + 0.03 * distortion * sin(vUv.yx * 8.0 + uTime * 2.0);
+
+          vec4 tex1 = texture2D(uTexture1, distortedUV);
+          vec4 tex2 = texture2D(uTexture2, distortedUV);
+
+          // crossfade
+          vec4 color = mix(tex1, tex2, smoothstep(0.0, 1.0, uProgress));
+
+          gl_FragColor = color;
         }
       `,
       transparent: true,
@@ -61,13 +75,45 @@ export default function GooeyImage(props: GooeyImageProps) {
 
     const clock = new THREE.Clock();
 
-    function animate() {
+    const animate = () => {
       requestAnimationFrame(animate);
       uniforms.uTime.value += clock.getDelta();
       renderer.render(scene, camera);
-    }
+    };
     animate();
 
-    //Hover animations using gsap
-  })
+    // hover handlers
+    const handleEnter = () => {
+      gsap.to(uniforms.uProgress, {
+        value: 1,
+        duration: 1,
+        ease: "power2.inOut",
+      });
+    };
+    const handleLeave = () => {
+      gsap.to(uniforms.uProgress, {
+        value: 0,
+        duration: 1,
+        ease: "power2.inOut",
+      });
+    };
+
+    mountRef.addEventListener("mouseenter", handleEnter);
+    mountRef.addEventListener("mouseleave", handleLeave);
+
+    onCleanup(() => {
+      mountRef.removeEventListener("mouseenter", handleEnter);
+      mountRef.removeEventListener("mouseleave", handleLeave);
+      renderer.dispose();
+      mountRef.removeChild(renderer.domElement);
+    });
+  });
+
+  return (
+    <div
+      ref={mountRef}
+      class="w-[250px] h-[250px] overflow-hidden object-cover rounded-2xl m-auto border-2 border-white"
+      style={{ position: "relative" }}
+    />
+  );
 }

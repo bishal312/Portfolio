@@ -11,7 +11,7 @@ export default function App() {
       root={props => (
         <>
           <Nav />
-          <MusicPlayer />
+          {/* <MusicPlayer /> */}
           <Suspense>{props.children}</Suspense>
         </>
       )}
