@@ -13,12 +13,12 @@ export default function Hero3D2() {
 
     // Camera
     const camera = new THREE.PerspectiveCamera(
-      65,
+      40,
       mount.clientWidth / mount.clientHeight, //aspect ratio
       0.1, //near
       1000 //far
     );
-    camera.position.set(0, -2, 20);
+    camera.position.set(0, 3, 20);
 
 
     // Renderer

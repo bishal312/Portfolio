@@ -44,7 +44,7 @@ export default function FStackIcons() {
       {icons.map((icon) => (
         <img src={icon.src}
           alt={icon.name}
-          class="stack-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 cursor-pointer transition-transform hover:scale-110"
+          class="stack-icon w-12 h-12 md:w-14 md:h-14 cursor-pointer transition-transform hover:scale-110"
           onMouseEnter={(e) => handleMouseEnter(icon.name, e)}
           onmouseleave={handleMouseLeave} />
       ))}
