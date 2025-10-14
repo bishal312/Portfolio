@@ -24,7 +24,7 @@ export default function LinkIcons() {
   };
 
   return (
-    <div class="flex gap-4 justify-center items-center">
+    <div class="flex md:pb-4 gap-4 justify-center items-center">
       {links.map((link) => (
         <div
           onMouseEnter={(e) => handleEnter(e.currentTarget)}
