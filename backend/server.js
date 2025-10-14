@@ -2,8 +2,8 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import mongoose from "mongoose";
-import contactRoutes from "./routes/contactRoutes.js";
-import messagesRoutes from "./routes/messages.js";
+import contactRoutes from "./src/routes/contactRoutes.js";
+import messagesRoutes from "./src/routes/messages.js";
 
 dotenv.config();
 
