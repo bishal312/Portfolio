@@ -30,7 +30,7 @@ export default function BStackIcons() {
   const icons = [
     { src: "/icons/nodejs.svg", name: "NODEJS" },
     { src: "/icons/expressjs.svg", name: "EXPRESSJS" },
-    { src: "/icons/Mongodb.svg", name: "MONGO-DB" },
+    { src: "/icons/mongodb.svg", name: "MONGO-DB" },
   ];
 
   return (
