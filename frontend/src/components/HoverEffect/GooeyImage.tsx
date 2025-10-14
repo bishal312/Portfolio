@@ -112,8 +112,9 @@ export default function GooeyImage(props: GooeyImageProps) {
   return (
     <div
       ref={mountRef}
-      class="w-[250px] h-[250px] overflow-hidden object-cover rounded-2xl m-auto border-2 border-white"
+      class="w-full max-w-[250px] sm:max-w-[200px] md:max-w-[250px] h-[250px] overflow-hidden object-cover rounded-2xl mx-auto border-2 border-white"
       style={{ position: "relative" }}
     />
+
   );
 }

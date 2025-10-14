@@ -39,18 +39,19 @@ export default function FStackIcons() {
   ];
 
   return (
-    <div class="flex gap-6 p-5 justify-center items-center"
+    <div class="flex gap-6 p-5 flex-wrap justify-center m-auto items-center"
       onMouseMove={handleMouseMove}>
       {icons.map((icon) => (
         <img src={icon.src}
-          class="stack-icon w-12 h-12 cursor-pointer transition-transform hover:scale-110"
+          alt={icon.name}
+          class="stack-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 cursor-pointer transition-transform hover:scale-110"
           onMouseEnter={(e) => handleMouseEnter(icon.name, e)}
           onmouseleave={handleMouseLeave} />
       ))}
 
       <Portal>
         <Show when={tooltip()}>
-          <div class="fixed bg-black text-white text-sm px-3 py-1 rounded-lg shadow-lg pointer z-10"
+          <div class="fixed bg-black text-white text-sm px-3 py-1 w-auto rounded-lg shadow-lg pointer z-10"
             style={{
               top: `${tooltip()!.y + 15}px`,
               left: `${tooltip()!.x + 15}px`,

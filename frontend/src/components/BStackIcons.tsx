@@ -34,7 +34,7 @@ export default function BStackIcons() {
   ];
 
   return (
-    <div class="flex gap-6 p-5 justify-center items-center" onMouseMove={handleMouseMove}>
+    <div class="flex flex-wrap gap-6 p-5 justify-center items-center" onMouseMove={handleMouseMove}>
       {icons.map((icon) => (
         <img src={icon.src}
           class="stack-icon w-12 h-12 cursor-pointer transition-transform hover:scale-110"
